@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Long Run — How the Horse Evolved</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root{
+  --bone:#F1E8D6;
+  --paper:#FBF6EC;
+  --ink:#2A2018;
+  --ink-soft:#6B5D4B;
+  --ochre:#B9803D;
+  --ochre-dark:#8F5F26;
+  --rust:#9C4F2E;
+  --moss:#57633C;
+  --line:#D9C9A8;
+  --wrong-bg:#F3DCD2;
+  --right-bg:#DCE3CE;
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bone);
+  color:var(--ink);
+  font-family:'Inter',sans-serif;
+  line-height:1.55;
+}
+
+.wrap{max-width:980px;margin:0 auto;padding:0 24px;}
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ochre-dark);
+  font-weight:600;
+}
+
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:700;margin:0;color:var(--ink);}
+
+/* HERO */
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--line);}
+.hero h1{font-size:clamp(38px,6vw,64px);line-height:1.02;font-weight:900;margin-top:10px;}
+.hero .accent{color:var(--rust);font-style:italic;font-weight:600;}
+.hero p.lede{
+  max-width:600px;margin-top:20px;font-size:18px;color:var(--ink-soft);
+}
+.hero-rail{margin-top:44px;}
+.rail-track{
+  position:relative;height:2px;background:var(--line);margin:0 4px;
+}
+.rail-ticks{display:flex;justify-content:space-between;margin-top:8px;}
+.rail-ticks span{
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);
+}
+
+/* HORSE ICON */
+svg.hsym{display:none;}
+.horse-icon{display:block;fill:var(--ink);}
+.horse-icon.stage-color-1{fill:#7C6A4F;}
+.horse-icon.stage-color-2{fill:#7A6947;}
+.horse-icon.stage-color-3{fill:#8A6538;}
+.horse-icon.stage-color-4{fill:#9C5A2E;}
+.horse-icon.stage-color-5{fill:var(--rust);}
+
+/* SECTION generic */
+section{padding:56px 0;}
+.section-head{margin-bottom:36px;}
+.section-head h2{font-size:clamp(26px,4vw,36px);}
+.section-head p{color:var(--ink-soft);margin-top:10px;max-width:640px;}
+
+/* TIMELINE */
+.timeline{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:var(--paper);
+}
+.timeline-scroll{
+  display:flex;gap:0;overflow-x:auto;padding:8px 0 28px;
+  scrollbar-width:thin;
+}
+.stage{
+  flex:0 0 200px;
+  padding:26px 18px 18px;
+  border-right:1px dashed var(--line);
+  position:relative;
+}
+.stage:last-child{border-right:none;}
+.stage .num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ochre-dark);
+  letter-spacing:.08em;
+}
+.stage .icon-box{
+  height:80px;display:flex;align-items:flex-end;justify-content:center;margin:14px 0 10px;
+}
+.stage h3{font-size:19px;font-style:italic;margin-top:2px;}
+.stage .era{
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);margin-top:2px;
+}
+.stat-row{
+  margin-top:14px;font-size:13px;color:var(--ink-soft);
+  display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:8px;
+}
+.stat-row b{color:var(--ink);font-weight:600;}
+.stage p.note{font-size:13.5px;color:var(--ink-soft);margin-top:12px;}
+
+/* CALLOUT */
+.callout{
+  background:var(--ink);color:var(--bone);
+  border-radius:2px;
+  padding:38px 40px;
+  margin-top:8px;
+}
+.callout .eyebrow{color:var(--ochre);}
+.callout h3{color:var(--bone);font-size:24px;margin-top:8px;max-width:620px;}
+.callout p{color:#D8CDB8;margin-top:12px;max-width:640px;}
+
+/* VIDEO */
+.video-frame{
+  position:relative;padding-top:56.25%;height:0;overflow:hidden;
+  border:1px solid var(--line);background:#000;
+}
+.video-frame iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+.video-note{
+  margin-top:14px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--ink-soft);
+}
+
+/* QUIZ */
+.quiz-list{display:flex;flex-direction:column;gap:22px;margin-top:30px;}
+.q-card{
+  background:var(--paper);border:1px solid var(--line);padding:22px 24px;
+}
+.q-card .q-num{
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ochre-dark);
+  letter-spacing:.08em;
+}
+.q-card p.q-text{font-size:17px;font-weight:600;margin:8px 0 16px;}
+.opts{display:grid;gap:10px;}
+.opt{
+  text-align:left;
+  border:1px solid var(--line);background:var(--bone);
+  padding:11px 14px;border-radius:2px;font-family:'Inter',sans-serif;
+  font-size:14.5px;color:var(--ink);cursor:pointer;transition:.15s;
+}
+.opt:hover{border-color:var(--ochre);}
+.opt.selected{border-color:var(--ochre-dark);background:#EFE0C6;}
+.opt.correct{background:var(--right-bg);border-color:var(--moss);font-weight:600;}
+.opt.incorrect{background:var(--wrong-bg);border-color:var(--rust);}
+.opt[disabled]{cursor:default;}
+.explain{
+  display:none;margin-top:12px;font-size:13.5px;color:var(--ink-soft);
+  border-left:2px solid var(--ochre);padding-left:12px;
+}
+.explain.show{display:block;}
+
+.quiz-actions{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+button.check-btn{
+  font-family:'JetBrains Mono',monospace;font-weight:600;font-size:13px;letter-spacing:.05em;
+  text-transform:uppercase;background:var(--rust);color:var(--bone);border:none;
+  padding:14px 26px;cursor:pointer;
+}
+button.check-btn:hover{background:var(--ochre-dark);}
+#result{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--ink-soft);}
+#result.done{color:var(--ink);font-weight:600;}
+
+footer{
+  border-top:1px solid var(--line);padding:30px 0 50px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);
+}
+
+@media(max-width:640px){
+  .hero{padding:52px 0 40px;}
+  section{padding:40px 0;}
+  .callout{padding:28px 22px;}
+}
+</style>
+</head>
+<body>
+
+<svg class="hsym"><defs>
+<symbol id="horseIcon" viewBox="0 0 200 120">
+  <path d="M40 105 L40 70 L52 70 L52 105 Z"/>
+  <path d="M62 105 L62 66 L74 66 L74 105 Z"/>
+  <path d="M120 105 L120 68 L132 68 L132 105 Z"/>
+  <path d="M140 105 L140 72 L152 72 L152 105 Z"/>
+  <ellipse cx="100" cy="58" rx="58" ry="26"/>
+  <path d="M35 50 C 20 55, 15 68, 30 72 C 38 74, 42 68, 40 60 Z"/>
+  <path d="M148 40 L178 12 L172 30 L184 22 L172 42 L156 50 Z"/>
+  <path d="M178 12 L188 8 L182 18 Z"/>
+</symbol>
+</defs></svg>
+
+<div class="wrap">
+
+  <header class="hero">
+    <span class="eyebrow">English Assignment · Natural Science</span>
+    <h1>The Long Run:<br><span class="accent">How the Horse Evolved</span></h1>
+    <p class="lede">Fifty-five million years ago, the ancestor of today's horse was a small, forest-dwelling animal with four toes on each front foot. This page tells that story in five stages — then it's your turn to watch, think, and answer.</p>
+
+    <div class="hero-rail">
+      <div class="rail-track"></div>
+      <div class="rail-ticks">
+        <span>55 MYA</span><span>35 MYA</span><span>17 MYA</span><span>12 MYA</span><span>TODAY</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="timeline-section">
+    <div class="section-head">
+      <span class="eyebrow">Five Stages</span>
+      <h2>From a small forest animal to a running grassland athlete</h2>
+      <p>Each stage below shows a real change in size, feet, and teeth. Read them in order — you will need this information for the quiz.</p>
+    </div>
+  </section>
+
+  <div class="timeline">
+    <div class="wrap">
+      <div class="timeline-scroll">
+
+        <div class="stage">
+          <span class="num">STAGE 1</span>
+          <div class="icon-box"><svg class="horse-icon stage-color-1" viewBox="0 0 200 120" width="70" height="42"><use href="#horseIcon"/></svg></div>
+          <h3>Eohippus</h3>
+          <div class="era">~55 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Small dog / fox</b></div>
+          <div class="stat-row"><span>Front toes</span><b>4</b></div>
+          <div class="stat-row"><span>Diet</span><b>Soft leaves</b></div>
+          <p class="note">Lived in warm, thick forests. Also called the "dawn horse."</p>
+        </div>
+
+        <div class="stage">
+          <span class="num">STAGE 2</span>
+          <div class="icon-box"><svg class="horse-icon stage-color-2" viewBox="0 0 200 120" width="82" height="49"><use href="#horseIcon"/></svg></div>
+          <h3>Mesohippus</h3>
+          <div class="era">~35 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Small deer</b></div>
+          <div class="stat-row"><span>Front toes</span><b>3</b></div>
+          <div class="stat-row"><span>Diet</span><b>Leaves &amp; shrubs</b></div>
+          <p class="note">Still a forest animal, but slightly bigger and faster.</p>
+        </div>
+
+        <div class="stage">
+          <span class="num">STAGE 3</span>
+          <div class="icon-box"><svg class="horse-icon stage-color-3" viewBox="0 0 200 120" width="96" height="58"><use href="#horseIcon"/></svg></div>
+          <h3>Merychippus</h3>
+          <div class="era">~17 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Small pony</b></div>
+          <div class="stat-row"><span>Front toes</span><b>3 (1 main)</b></div>
+          <div class="stat-row"><span>Diet</span><b>Grass</b></div>
+          <p class="note">Forests were shrinking and open grassland was spreading. Teeth grew taller to grind tough grass.</p>
+        </div>
+
+        <div class="stage">
+          <span class="num">STAGE 4</span>
+          <div class="icon-box"><svg class="horse-icon stage-color-4" viewBox="0 0 200 120" width="108" height="65"><use href="#horseIcon"/></svg></div>
+          <h3>Pliohippus</h3>
+          <div class="era">~12 million years ago</div>
+          <div class="stat-row"><span>Size</span><b>Close to modern horse</b></div>
+          <div class="stat-row"><span>Front toes</span><b>1 (true hoof)</b></div>
+          <div class="stat-row"><span>Diet</span><b>Grass</b></div>
+          <p class="note">Long legs and a single hoof made fast running on open plains possible.</p>
+        </div>
+
+        <div class="stage">
+          <span class="num">STAGE 5</span>
+          <div class="icon-box"><svg class="horse-icon stage-color-5" viewBox="0 0 200 120" width="120" height="72"><use href="#horseIcon"/></svg></div>
+          <h3>Equus</h3>
+          <div class="era">~4 million years ago → today</div>
+          <div class="stat-row"><span>Size</span><b>Modern horse size</b></div>
+          <div class="stat-row"><span>Front toes</span><b>1</b></div>
+          <div class="stat-row"><span>Diet</span><b>Grass</b></div>
+          <p class="note">The only genus of this family that survived. All modern horses, donkeys, and zebras belong to it.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="callout">
+      <span class="eyebrow">Important idea</span>
+      <h3>Evolution is not a straight line.</h3>
+      <p>It is easy to imagine one animal turning neatly into the next, like steps on a ladder. In reality, the horse family was more like a bush with many branches. Many of those branches — many different kinds of ancient horses — went extinct. Equus, the modern horse, is simply the one branch that survived.</p>
+    </div>
+  </section>
+
+  <section id="video">
+    <div class="section-head">
+      <span class="eyebrow">Watch first</span>
+      <h2>Evolution of Horses</h2>
+      <p>Watch the video below. It explains the ideas above with real fossil evidence. Then scroll down to answer the questions — you will need details from the video.</p>
+    </div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/OR53X_d6WdQ" title="Evolution of Horses" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <p class="video-note">"Evolution of Horses" — Brianna McHorse, paleobiologist, Harvard University</p>
+  </section>
+
+  <section id="quiz">
+    <div class="section-head">
+      <span class="eyebrow">Now it's your turn</span>
+      <h2>Quiz: Test what you remember</h2>
+      <p>Choose one answer for each question. When you are ready, click "Check answers" at the bottom.</p>
+    </div>
+
+    <div class="quiz-list" id="quizList"></div>
+
+    <div class="quiz-actions">
+      <button class="check-btn" id="checkBtn">Check answers</button>
+      <span id="result"></span>
+    </div>
+  </section>
+
+  <footer>
+    Made for English class — final year of secondary school · Video source: YouTube, "Evolution of Horses" by Brianna McHorse
+  </footer>
+
+</div>
+
+<script>
+const questions = [
+  {
+    q: "What was the name of the earliest horse ancestor in the video?",
+    options: ["Equus", "Eohippus", "Pliohippus", "Mesohippus"],
+    correct: 1,
+    explain: "Eohippus, the \"dawn horse,\" is the earliest ancestor shown in the video."
+  },
+  {
+    q: "How big was Eohippus compared to a modern horse?",
+    options: ["About the same size", "Much smaller, like a small dog or fox", "Twice as big", "The size of a cow"],
+    correct: 1,
+    explain: "Eohippus was small — closer in size to a fox or a small dog."
+  },
+  {
+    q: "How many toes did Eohippus have on its front feet?",
+    options: ["One", "Two", "Four", "Five"],
+    correct: 2,
+    explain: "Eohippus had four toes on each front foot and three on each back foot."
+  },
+  {
+    q: "Why did horses' teeth change over millions of years?",
+    options: ["To eat meat", "To grind tough grass in open grasslands", "To fight off predators", "Their teeth never changed"],
+    correct: 1,
+    explain: "As grasslands replaced forests, horses needed taller, stronger teeth to grind tough grass."
+  },
+  {
+    q: "What environmental change pushed horses toward longer legs and fewer toes?",
+    options: ["Forests grew much bigger", "Open grasslands spread and replaced forests", "Sea levels rose everywhere", "It became a rainforest"],
+    correct: 1,
+    explain: "As grasslands spread, running fast on open, flat ground became more useful than moving through forest."
+  },
+  {
+    q: "According to the video, does horse evolution look like a straight line from small to big?",
+    options: ["Yes, always a straight line", "No — more like a branching bush with many extinct side-lines", "Horses stopped changing after Eohippus", "Horses evolved backward, from big to small"],
+    correct: 1,
+    explain: "The video explains that horse evolution is a branching \"bush,\" not a straight ladder — most branches went extinct."
+  },
+  {
+    q: "Which genus is the only one from this family that survived to today?",
+    options: ["Mesohippus", "Merychippus", "Equus", "Pliohippus"],
+    correct: 2,
+    explain: "Equus is the only surviving genus. It includes modern horses, donkeys, and zebras."
+  }
+];
+
+const list = document.getElementById('quizList');
+
+questions.forEach((item, qi) => {
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  card.dataset.correct = item.correct;
+  card.dataset.answered = "-1";
+
+  const num = document.createElement('span');
+  num.className = 'q-num';
+  num.textContent = 'QUESTION ' + (qi + 1) + ' / ' + questions.length;
+
+  const qText = document.createElement('p');
+  qText.className = 'q-text';
+  qText.textContent = item.q;
+
+  const opts = document.createElement('div');
+  opts.className = 'opts';
+
+  item.options.forEach((optText, oi) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt';
+    btn.type = 'button';
+    btn.textContent = optText;
+    btn.addEventListener('click', () => {
+      opts.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+      btn.classList.add('selected');
+      card.dataset.answered = oi;
+    });
+    opts.appendChild(btn);
+  });
+
+  const explain = document.createElement('p');
+  explain.className = 'explain';
+  explain.textContent = item.explain;
+
+  card.appendChild(num);
+  card.appendChild(qText);
+  card.appendChild(opts);
+  card.appendChild(explain);
+  list.appendChild(card);
+});
+
+document.getElementById('checkBtn').addEventListener('click', () => {
+  let score = 0;
+  const cards = list.querySelectorAll('.q-card');
+  cards.forEach(card => {
+    const correctIdx = parseInt(card.dataset.correct, 10);
+    const answeredIdx = parseInt(card.dataset.answered, 10);
+    const opts = card.querySelectorAll('.opt');
+    opts.forEach((o, i) => {
+      o.disabled = true;
+      if (i === correctIdx) o.classList.add('correct');
+      if (i === answeredIdx && i !== correctIdx) o.classList.add('incorrect');
+    });
+    card.querySelector('.explain').classList.add('show');
+    if (answeredIdx === correctIdx) score++;
+  });
+  const resultEl = document.getElementById('result');
+  resultEl.classList.add('done');
+  resultEl.textContent = 'Score: ' + score + ' / ' + questions.length +
+    (score === questions.length ? ' — Excellent!' : score >= questions.length - 2 ? ' — Good job!' : ' — Watch the video again and try once more.');
+  document.getElementById('checkBtn').disabled = true;
+});
+</script>
+
+</body>
+</html>
